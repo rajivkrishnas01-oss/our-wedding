@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  STEP 1 — HTML STRUCTURE
+  This is the skeleton of our Wedding Album web app.
+  It has 5 main sections:
+    1. Navigation Bar
+    2. Hero (big title banner)
+    3. Our Story section
+    4. Gallery (photo grid)
+    5. Contact section
+  Plus a Modal (lightbox) that overlays photos when clicked.
+-->
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Wedding Memories 💍</title>
+
+  <!-- Google Fonts: elegant script + refined serif pairing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Our stylesheet (linked separately for teaching purposes) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- =============================================
+       SECTION 1: NAVIGATION BAR
+       Fixed at top. Has logo + nav links.
+  ============================================= -->
+  <nav class="navbar" id="navbar">
+    <!-- Logo / brand name -->
+    <div class="nav-logo">S & A</div>
+
+    <!-- Navigation links -->
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <!-- Hamburger icon for mobile (3 lines) -->
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+
+  <!-- =============================================
+       SECTION 2: HERO
+       The big full-screen welcome area.
+  ============================================= -->
+  <section class="hero" id="home">
+
+    <!-- Floating petals (purely decorative, animated via CSS) -->
+    <div class="petal-container">
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+    </div>
+
+    <!-- Thin decorative border frame inside the hero -->
+    <div class="hero-frame"></div>
+
+    <!-- Main hero text content -->
+    <div class="hero-content">
+      <p class="hero-eyebrow">est. 2024</p>
+      <h1 class="hero-title">Sofia & Aryan</h1>
+      <div class="hero-divider">
+        <span class="divider-line"></span>
+        <span class="divider-icon">❧</span>
+        <span class="divider-line"></span>
+      </div>
+      <p class="hero-subtitle">Our Wedding Memories</p>
+      <p class="hero-date">April 12, 2024 · Udaipur, India</p>
+      <!-- Scroll down call-to-action -->
+      <a href="#story" class="hero-cta">Explore Our Day ↓</a>
+    </div>
+
+  </section>
+
+
+  <!-- =============================================
+       SECTION 3: OUR STORY
+       A short romantic message about the couple.
+  ============================================= -->
+  <section class="story" id="story">
+
+    <!-- Decorative quote mark -->
+    <div class="story-quote-mark">"</div>
+
+    <div class="story-inner">
+      <!-- Section label -->
+      <p class="section-label">Our Story</p>
+      <h2 class="story-title">Where Two Hearts Became One</h2>
+
+      <!-- Story paragraphs -->
+      <div class="story-text">
+        <p>
+          We met on a rainy afternoon in a tiny bookshop in Jaipur — 
+          both reaching for the same worn copy of <em>The God of Small Things</em>. 
+          We laughed, we argued about who saw it first, and somehow that argument 
+          turned into coffee, then dinner, then years of laughter.
+        </p>
+        <p>
+          On this day, surrounded by the people we love most, 
+          we said "I do" as the sun dipped below Lake Pichola, 
+          painting the sky in every shade of gold.
+        </p>
+      </div>
+
+      <!-- Three quick wedding stats -->
+      <div class="story-stats">
+        <div class="stat">
+          <span class="stat-number">247</span>
+          <span class="stat-label">Guests</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">4</span>
+          <span class="stat-label">Days of Celebration</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">∞</span>
+          <span class="stat-label">Memories Made</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- =============================================
+       SECTION 4: GALLERY
+       Photo grid. Clicking a photo opens the modal.
+  ============================================= -->
+  <section class="gallery-section" id="gallery">
+
+    <!-- Section header -->
+    <div class="section-header">
+      <p class="section-label">Captured Moments</p>
+      <h2 class="section-title">The Gallery</h2>
+      <p class="section-desc">Every frame holds a feeling. Hover to see more, click to go deeper.</p>
+    </div>
+
+    <!-- Filter buttons (JS will show/hide by category) -->
+    <div class="gallery-filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="ceremony">Ceremony</button>
+      <button class="filter-btn" data-filter="reception">Reception</button>
+      <button class="filter-btn" data-filter="candid">Candid</button>
+    </div>
+
+    <!-- 
+      Photo Grid
+      Each item has:
+        - data-category: used by filter buttons
+        - data-src: full-size image URL
+        - data-caption: text shown in lightbox
+      We use Unsplash for free placeholder photos.
+    -->
+    <div class="gallery-grid" id="galleryGrid">
+
+      <div class="gallery-item" data-category="ceremony" data-src="https://images.unsplash.com/photo-1519741347686-c1e0aadf4611?w=1200" data-caption="The First Look · Ceremony">
+        <img src="https://images.unsplash.com/photo-1519741347686-c1e0aadf4611?w=600" alt="Wedding ceremony" loading="lazy"/>
+        <div class="item-overlay">
+          <span class="overlay-icon">⊕</span>
+          <span class="overlay-caption">The First Look</span>
+        </div>
+      </div>
+
+      <div class="gallery-item gallery-item--tall" data-category="ceremony" data-src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1200" data-caption="The Sacred Vows · Ceremony">
+        <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600" alt="Wedding vows" loading="lazy"/>
+        <div class="item-overlay">
+          <span class="overlay-icon">⊕</span>
+          <span class="overlay-caption">Sacred Vows</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="reception" data-src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1200" data-caption="First Dance · Reception">
+        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600" alt="First dance" loading="lazy"/>
+        <div class="item-overlay">
+          <span class="overlay-icon">⊕</span>
+          <span class="overlay-caption">First Dance</span>
+        </div>
+      </div>
+
+      <div class="gallery-item gallery-item--wide" data-category="candid" data-src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=1200" data-caption="Stolen Laughter · Candid">
+        <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=600" alt="Candid moment" loading="lazy"/>
+        <div class="item-overlay">
+          <span class="overlay-icon">⊕</span>
+          <span class="overlay-caption">Stolen Laughter</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="reception" data-src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=1200" data-caption="Toast to Forever · Reception">
+        <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=600" alt="Wedding toast" loading="lazy"/>
+        <div class="item-overlay">
+          <span class="overlay-icon">⊕</span>
+          <span class="overlay-caption">Toast to Forever</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="candid" data-src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=1200" data-caption="Pure Joy · Candid">
+        <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600" alt="Candid joy" loading="lazy"/>
+        <div class="item-overlay">
+          <span class="overlay-icon">⊕</span>
+          <span class="overlay-caption">Pure Joy</span>
+        </div>
+      </div>
+
+      <div class="gallery-item gallery-item--tall" data-category="ceremony" data-src="https://images.unsplash.com/photo-1549417229-aa67d3263c09?w=1200" data-caption="Floral Arch · Ceremony">
+        <img src="https://images.unsplash.com/photo-1549417229-aa67d3263c09?w=600" alt="Floral arch" loading="lazy"/>
+        <div class="item-overlay">
+          <span class="overlay-icon">⊕</span>
+          <span class="overlay-caption">Floral Arch</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="reception" data-src="https://images.unsplash.com/photo-1470290378698-263fa7ca60b2?w=1200" data-caption="The Cake · Reception">
+        <img src="https://images.unsplash.com/photo-1470290378698-263fa7ca60b2?w=600" alt="Wedding cake" loading="lazy"/>
+        <div class="item-overlay">
+          <span class="overlay-icon">⊕</span>
+          <span class="overlay-caption">The Cake</span>
+        </div>
+      </div>
+
+      <div class="gallery-item gallery-item--wide" data-category="candid" data-src="https://images.unsplash.com/photo-1529636444744-adffc9135a5e?w=1200" data-caption="Golden Hour · Candid">
+        <img src="https://images.unsplash.com/photo-1529636444744-adffc9135a5e?w=600" alt="Golden hour" loading="lazy"/>
+        <div class="item-overlay">
+          <span class="overlay-icon">⊕</span>
+          <span class="overlay-caption">Golden Hour</span>
+        </div>
+      </div>
+
+    </div><!-- end .gallery-grid -->
+
+  </section>
+
+
+  <!-- =============================================
+       SECTION 5: CONTACT
+       A simple form to reach the couple / photographer.
+  ============================================= -->
+  <section class="contact-section" id="contact">
+    <div class="section-header">
+      <p class="section-label">Get in Touch</p>
+      <h2 class="section-title">Send Us a Note</h2>
+      <p class="section-desc">We'd love to hear from you — whether it's a memory to share or a photo to request.</p>
+    </div>
+
+    <form class="contact-form" id="contactForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" placeholder="Priya Kapoor" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="priya@example.com" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="message">Your Message</label>
+        <textarea id="message" rows="5" placeholder="We were so happy to celebrate with you..."></textarea>
+      </div>
+      <button type="submit" class="submit-btn">Send with Love ❤</button>
+    </form>
+
+    <!-- Success message shown after form submit -->
+    <p class="form-success" id="formSuccess">💌 Your message was sent! Thank you for celebrating with us.</p>
+
+  </section>
+
+
+  <!-- =============================================
+       FOOTER
+  ============================================= -->
+  <footer class="footer">
+    <p class="footer-names">Sofia & Aryan</p>
+    <p class="footer-date">April 12, 2024 · Udaipur, India</p>
+    <p class="footer-copy">Made with ♥ · Photos via Unsplash</p>
+  </footer>
+
+
+  <!-- =============================================
+       MODAL / LIGHTBOX
+       Hidden by default. JS will show it when
+       a gallery photo is clicked.
+  ============================================= -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+
+      <!-- Close button (top right) -->
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+
+      <!-- Previous / Next arrow buttons -->
+      <button class="modal-arrow modal-prev" id="modalPrev" aria-label="Previous">&#8592;</button>
+      <button class="modal-arrow modal-next" id="modalNext" aria-label="Next">&#8594;</button>
+
+      <!-- The big photo -->
+      <img class="modal-img" id="modalImg" src="" alt="Full size wedding photo"/>
+
+      <!-- Caption below the photo -->
+      <p class="modal-caption" id="modalCaption"></p>
+
+    </div>
+  </div>
+
+
+  <!-- JavaScript (at bottom so HTML loads first) -->
+  <script src="script.js"></script>
+
+</body>
+</html>

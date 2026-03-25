@@ -1,0 +1,862 @@
+/* ============================================
+   WEDDING ALBUM — STYLESHEET
+   Aesthetic: Luxury Editorial
+   Palette: Warm ivory · dusty rose · deep sepia
+   Fonts: Great Vibes (display) + Cormorant Garamond (body) + Jost (UI)
+============================================ */
+
+
+/* ============================================
+   STEP 2A — CSS CUSTOM PROPERTIES (Variables)
+   These are like "nicknames" for values.
+   Change one → updates everywhere on the page.
+============================================ */
+:root {
+  /* Colors */
+  --ivory:       #f9f4ef;        /* Main background — warm off-white */
+  --ivory-deep:  #f0e8de;        /* Slightly darker ivory for sections */
+  --rose:        #c49a8a;        /* Dusty rose — primary accent */
+  --rose-light:  #e8d5cb;        /* Pale rose for borders, subtle areas */
+  --rose-dark:   #9e6b58;        /* Deeper rose for hover states */
+  --sepia:       #3d2c24;        /* Dark warm brown — main text */
+  --sepia-mid:   #6b4f43;        /* Medium sepia for secondary text */
+  --sepia-light: #a08070;        /* Muted sepia for labels */
+  --gold:        #c9a96e;        /* Gold accent for decorative elements */
+  --white:       #ffffff;
+
+  /* Typography */
+  --font-display: 'Great Vibes', cursive;          /* Romantic script for titles */
+  --font-serif:   'Cormorant Garamond', serif;     /* Elegant serif for body text */
+  --font-ui:      'Jost', sans-serif;              /* Clean sans-serif for nav/buttons */
+
+  /* Spacing */
+  --section-gap: 100px;         /* Breathing room between sections */
+  --max-width:   1200px;        /* Content never wider than this */
+
+  /* Shadows */
+  --shadow-soft: 0 8px 40px rgba(61, 44, 36, 0.1);
+  --shadow-card: 0 20px 60px rgba(61, 44, 36, 0.15);
+
+  /* Transitions */
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --duration: 0.4s;
+}
+
+
+/* ============================================
+   STEP 2B — RESET & BASE STYLES
+   Removes default browser styling so we
+   start with a clean, consistent canvas.
+============================================ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;        /* Padding doesn't expand element size */
+}
+
+html {
+  scroll-behavior: smooth;       /* Smooth scrolling when clicking nav links */
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-serif);
+  background-color: var(--ivory);
+  color: var(--sepia);
+  line-height: 1.7;
+  overflow-x: hidden;            /* Prevent horizontal scroll */
+}
+
+/* Make images behave responsively */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Remove list bullet points */
+ul { list-style: none; }
+
+/* Remove default button/link styling (we'll add our own) */
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+
+/* ============================================
+   STEP 2C — REUSABLE UTILITY CLASSES
+   These classes can be applied to any element
+   throughout the HTML to style it quickly.
+============================================ */
+
+/* Section labels — the small ALL-CAPS text above headings */
+.section-label {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 14px;
+  display: block;
+}
+
+/* Section header block (centered, used in Gallery + Contact) */
+.section-header {
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto 56px;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 3rem);   /* clamp = responsive font size */
+  font-weight: 300;
+  color: var(--sepia);
+  letter-spacing: 0.02em;
+  margin-bottom: 16px;
+  font-style: italic;
+}
+
+.section-desc {
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  color: var(--sepia-light);
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+
+/* ============================================
+   STEP 3A — NAVIGATION BAR
+============================================ */
+.navbar {
+  position: fixed;               /* Stays at top as you scroll */
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;                 /* Sits above all other content */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 48px;
+  transition: background var(--duration) var(--ease),
+              padding var(--duration) var(--ease),
+              box-shadow var(--duration) var(--ease);
+}
+
+/* When JS adds "scrolled" class: navbar gets solid background */
+.navbar.scrolled {
+  background: rgba(249, 244, 239, 0.96);
+  backdrop-filter: blur(12px);   /* Frosted glass effect */
+  padding: 14px 48px;
+  box-shadow: 0 1px 0 var(--rose-light);
+}
+
+/* Logo / couple initials */
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--sepia);
+  letter-spacing: 0.05em;
+}
+
+/* Nav link list */
+.nav-links {
+  display: flex;
+  gap: 40px;
+}
+
+.nav-links a {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sepia-mid);
+  position: relative;
+  padding-bottom: 4px;
+  transition: color var(--duration);
+}
+
+/* Animated underline on hover */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--rose);
+  transition: width var(--duration) var(--ease);
+}
+
+.nav-links a:hover { color: var(--sepia); }
+.nav-links a:hover::after { width: 100%; }
+
+/* Hamburger button (mobile only — hidden on desktop) */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 24px;
+  height: 1.5px;
+  background: var(--sepia);
+  transition: transform var(--duration), opacity var(--duration);
+}
+
+/* Mobile nav open state */
+.nav-toggle.open span:nth-child(1) { transform: rotate(45deg) translate(4px, 4px); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; }
+.nav-toggle.open span:nth-child(3) { transform: rotate(-45deg) translate(4px, -4px); }
+
+
+/* ============================================
+   STEP 3B — HERO SECTION
+============================================ */
+.hero {
+  position: relative;
+  height: 100vh;                 /* Full screen height */
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  /* Layered background: texture + gradient */
+  background:
+    radial-gradient(ellipse at 30% 40%, rgba(196, 154, 138, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 60%, rgba(201, 169, 110, 0.1) 0%, transparent 60%),
+    var(--ivory);
+}
+
+/* Thin elegant frame inside the hero */
+.hero-frame {
+  position: absolute;
+  inset: 28px;                   /* 28px from all edges */
+  border: 1px solid var(--rose-light);
+  pointer-events: none;          /* Can't accidentally click it */
+}
+
+/* ---- Floating Petals (Pure CSS animation) ---- */
+.petal-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: var(--rose-light);
+  border-radius: 0 100% 0 100%;  /* Petal leaf shape */
+  opacity: 0;
+  animation: floatDown 12s infinite ease-in-out;
+}
+
+/* Each petal starts at a different x position and time */
+.petal:nth-child(1) { left: 10%;  animation-delay: 0s;   animation-duration: 10s; }
+.petal:nth-child(2) { left: 30%;  animation-delay: 2s;   animation-duration: 14s; }
+.petal:nth-child(3) { left: 55%;  animation-delay: 4s;   animation-duration: 11s; }
+.petal:nth-child(4) { left: 75%;  animation-delay: 6s;   animation-duration: 13s; }
+.petal:nth-child(5) { left: 90%;  animation-delay: 8s;   animation-duration: 12s; }
+
+@keyframes floatDown {
+  0%   { opacity: 0; top: -5%;  transform: rotate(0deg) translateX(0); }
+  10%  { opacity: 0.6; }
+  90%  { opacity: 0.4; }
+  100% { opacity: 0; top: 105%; transform: rotate(360deg) translateX(40px); }
+}
+
+/* ---- Hero Content ---- */
+.hero-content {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  animation: heroReveal 1.2s var(--ease) both;
+}
+
+@keyframes heroReveal {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 20px;
+}
+
+/* The big script title */
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 9vw, 7rem);
+  color: var(--sepia);
+  line-height: 1;
+  margin-bottom: 24px;
+}
+
+/* Decorative divider between title and subtitle */
+.hero-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.divider-line {
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--rose));
+}
+
+.hero-divider .divider-line:last-child {
+  background: linear-gradient(to left, transparent, var(--rose));
+}
+
+.divider-icon {
+  color: var(--gold);
+  font-size: 1.1rem;
+}
+
+.hero-subtitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  font-style: italic;
+  color: var(--sepia-mid);
+  margin-bottom: 10px;
+  font-weight: 300;
+}
+
+.hero-date {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  color: var(--sepia-light);
+  margin-bottom: 40px;
+}
+
+/* CTA button */
+.hero-cta {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--rose);
+  padding: 14px 36px;
+  border-radius: 2px;
+  transition: background var(--duration), transform var(--duration);
+}
+
+.hero-cta:hover {
+  background: var(--rose-dark);
+  transform: translateY(-2px);
+}
+
+
+/* ============================================
+   STEP 3C — OUR STORY SECTION
+============================================ */
+.story {
+  padding: var(--section-gap) 48px;
+  background: var(--ivory-deep);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Giant decorative quotation mark in the background */
+.story-quote-mark {
+  position: absolute;
+  top: -40px;
+  left: 32px;
+  font-family: var(--font-display);
+  font-size: 22rem;
+  color: var(--rose-light);
+  opacity: 0.4;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.story-inner {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.story-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 300;
+  font-style: italic;
+  margin-bottom: 36px;
+  color: var(--sepia);
+}
+
+.story-text p {
+  font-size: 1.05rem;
+  color: var(--sepia-mid);
+  margin-bottom: 20px;
+  line-height: 1.9;
+  font-weight: 300;
+}
+
+/* Three stat boxes */
+.story-stats {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--rose-light);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  color: var(--rose);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.stat-label {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--sepia-light);
+}
+
+
+/* ============================================
+   STEP 4A — GALLERY SECTION
+============================================ */
+.gallery-section {
+  padding: var(--section-gap) 48px;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+/* Filter buttons row */
+.gallery-filters {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--sepia-light);
+  padding: 9px 24px;
+  border: 1px solid var(--rose-light);
+  border-radius: 2px;
+  transition: all var(--duration) var(--ease);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: var(--rose);
+  color: var(--white);
+  border-color: var(--rose);
+}
+
+/* Photo Grid using CSS Grid */
+.gallery-grid {
+  display: grid;
+  /* Auto-fill columns — each at least 280px wide */
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-auto-rows: 260px;         /* Default row height */
+  gap: 16px;
+}
+
+/* Individual gallery item (wrapper around each photo) */
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: 3px;
+
+  /* Fade in when page loads / filtered */
+  animation: fadeIn 0.5s var(--ease) both;
+}
+
+/* Tall item spans 2 rows */
+.gallery-item--tall {
+  grid-row: span 2;
+}
+
+/* Wide item spans 2 columns */
+.gallery-item--wide {
+  grid-column: span 2;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* The photo itself */
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;             /* Crops to fill the box perfectly */
+  transition: transform 0.6s var(--ease);
+}
+
+/* Zoom photo on hover */
+.gallery-item:hover img {
+  transform: scale(1.06);
+}
+
+/* Dark overlay that appears on hover */
+.item-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(61, 44, 36, 0.7) 0%,
+    rgba(61, 44, 36, 0.1) 60%,
+    transparent 100%
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  opacity: 0;
+  transition: opacity var(--duration) var(--ease);
+}
+
+.gallery-item:hover .item-overlay { opacity: 1; }
+
+.overlay-icon {
+  font-size: 2rem;
+  color: var(--white);
+  line-height: 1;
+  transition: transform var(--duration);
+}
+
+.gallery-item:hover .overlay-icon { transform: scale(1.15); }
+
+.overlay-caption {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Hidden class — used by filter JS to hide non-matching items */
+.gallery-item.hidden {
+  display: none;
+}
+
+
+/* ============================================
+   STEP 4B — MODAL / LIGHTBOX
+============================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(24, 16, 12, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+
+  /* Hidden by default */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s var(--ease), visibility 0.35s;
+}
+
+/* When JS adds "open" class: modal becomes visible */
+.modal-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-box {
+  position: relative;
+  max-width: 900px;
+  width: 100%;
+  transform: scale(0.92);
+  transition: transform 0.35s var(--ease);
+}
+
+.modal-overlay.open .modal-box {
+  transform: scale(1);
+}
+
+/* The full-size photo */
+.modal-img {
+  width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: 3px;
+}
+
+/* Caption below modal photo */
+.modal-caption {
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 16px;
+  letter-spacing: 0.05em;
+}
+
+/* Close button (top right ✕) */
+.modal-close {
+  position: absolute;
+  top: -48px;
+  right: 0;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1.1rem;
+  font-family: var(--font-ui);
+  letter-spacing: 0.05em;
+  padding: 8px;
+  transition: color var(--duration);
+}
+
+.modal-close:hover { color: var(--white); }
+
+/* Prev / Next arrows */
+.modal-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1.6rem;
+  padding: 12px 16px;
+  transition: color var(--duration), transform var(--duration);
+  z-index: 10;
+}
+
+.modal-prev { left: -60px; }
+.modal-next { right: -60px; }
+
+.modal-arrow:hover {
+  color: var(--white);
+  transform: translateY(-50%) scale(1.1);
+}
+
+
+/* ============================================
+   CONTACT SECTION
+============================================ */
+.contact-section {
+  padding: var(--section-gap) 48px;
+  background: var(--ivory-deep);
+}
+
+.contact-form {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--sepia-light);
+}
+
+.form-group input,
+.form-group textarea {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--sepia);
+  background: var(--white);
+  border: 1px solid var(--rose-light);
+  border-radius: 2px;
+  padding: 14px 18px;
+  outline: none;
+  transition: border-color var(--duration);
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--rose);
+}
+
+/* Submit button */
+.submit-btn {
+  width: 100%;
+  padding: 16px;
+  background: var(--sepia);
+  color: var(--ivory);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: background var(--duration), transform var(--duration);
+}
+
+.submit-btn:hover {
+  background: var(--rose-dark);
+  transform: translateY(-1px);
+}
+
+/* Hidden success message */
+.form-success {
+  text-align: center;
+  margin-top: 24px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--rose-dark);
+  font-size: 1.05rem;
+  display: none;               /* JS shows this after submit */
+}
+
+
+/* ============================================
+   FOOTER
+============================================ */
+.footer {
+  background: var(--sepia);
+  color: var(--rose-light);
+  text-align: center;
+  padding: 48px 24px;
+}
+
+.footer-names {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  color: var(--ivory);
+  margin-bottom: 8px;
+}
+
+.footer-date {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.footer-copy {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  color: var(--sepia-light);
+  letter-spacing: 0.05em;
+}
+
+
+/* ============================================
+   SCROLL REVEAL ANIMATION
+   JS adds "revealed" class when element enters
+   the viewport.
+============================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ============================================
+   RESPONSIVE — MOBILE STYLES
+   These styles only apply on small screens.
+============================================ */
+@media (max-width: 768px) {
+
+  /* Stack nav links vertically when hamburger is open */
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    height: 100vh;
+    width: 240px;
+    background: var(--ivory);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    transition: right var(--duration) var(--ease);
+    box-shadow: -4px 0 20px rgba(0,0,0,0.08);
+  }
+
+  .nav-links.open { right: 0; }
+
+  /* Show hamburger button on mobile */
+  .nav-toggle { display: flex; }
+
+  /* Reduce navbar padding on mobile */
+  .navbar, .navbar.scrolled { padding: 16px 24px; }
+
+  /* Single-column gallery on small screens */
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 220px;
+  }
+
+  /* Wide/tall items go back to single span on mobile */
+  .gallery-item--wide,
+  .gallery-item--tall {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+
+  /* Stack story stats vertically */
+  .story-stats { flex-direction: column; gap: 28px; }
+
+  /* Stack form row vertically */
+  .form-row { grid-template-columns: 1fr; }
+
+  /* Reduce section padding */
+  .gallery-section,
+  .story,
+  .contact-section { padding: 60px 24px; }
+
+  /* Hide modal arrows (swipe handled on mobile) */
+  .modal-prev,
+  .modal-next { display: none; }
+}

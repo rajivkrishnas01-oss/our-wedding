@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Wedding Memories 💍</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ivory:#f9f4ef;--ivory-deep:#f0e8de;--rose:#c49a8a;--rose-light:#e8d5cb;
+      --rose-dark:#9e6b58;--sepia:#3d2c24;--sepia-mid:#6b4f43;--sepia-light:#a08070;
+      --gold:#c9a96e;--white:#ffffff;
+      --font-display:'Great Vibes',cursive;--font-serif:'Cormorant Garamond',serif;--font-ui:'Jost',sans-serif;
+      --section-gap:100px;--max-width:1200px;
+      --ease:cubic-bezier(0.25,0.46,0.45,0.94);--duration:0.4s;
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{font-family:var(--font-serif);background:var(--ivory);color:var(--sepia);line-height:1.7;overflow-x:hidden;}
+    img{max-width:100%;display:block;}ul{list-style:none;}
+    a{text-decoration:none;color:inherit;}button{cursor:pointer;border:none;background:none;font-family:inherit;}
+
+    /* UTILITIES */
+    .section-label{font-family:var(--font-ui);font-size:0.72rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--rose);margin-bottom:14px;display:block;}
+    .section-header{text-align:center;max-width:560px;margin:0 auto 56px;}
+    .section-title{font-family:var(--font-serif);font-size:clamp(2rem,4vw,3rem);font-weight:300;color:var(--sepia);letter-spacing:0.02em;margin-bottom:16px;font-style:italic;}
+    .section-desc{font-family:var(--font-ui);font-size:0.95rem;color:var(--sepia-light);line-height:1.8;font-weight:300;}
+    .reveal{opacity:0;transform:translateY(36px);transition:opacity 0.7s var(--ease),transform 0.7s var(--ease);}
+    .reveal.revealed{opacity:1;transform:translateY(0);}
+
+    /* NAVBAR */
+    .navbar{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:22px 48px;transition:background var(--duration) var(--ease),padding var(--duration) var(--ease),box-shadow var(--duration) var(--ease);}
+    .navbar.scrolled{background:rgba(249,244,239,0.96);backdrop-filter:blur(12px);padding:14px 48px;box-shadow:0 1px 0 var(--rose-light);}
+    .nav-logo{font-family:var(--font-display);font-size:2rem;color:var(--sepia);}
+    .nav-links{display:flex;gap:40px;}
+    .nav-links a{font-family:var(--font-ui);font-size:0.8rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--sepia-mid);position:relative;padding-bottom:4px;transition:color var(--duration);}
+    .nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--rose);transition:width var(--duration) var(--ease);}
+    .nav-links a:hover{color:var(--sepia);}.nav-links a:hover::after{width:100%;}
+    .nav-toggle{display:none;flex-direction:column;gap:5px;padding:4px;}
+    .nav-toggle span{display:block;width:24px;height:1.5px;background:var(--sepia);transition:transform var(--duration),opacity var(--duration);}
+    .nav-toggle.open span:nth-child(1){transform:rotate(45deg) translate(4px,4px);}
+    .nav-toggle.open span:nth-child(2){opacity:0;}
+    .nav-toggle.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px);}
+
+    /* HERO */
+    .hero{position:relative;height:100vh;min-height:600px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 30% 40%,rgba(196,154,138,0.15) 0%,transparent 60%),radial-gradient(ellipse at 70% 60%,rgba(201,169,110,0.10) 0%,transparent 60%),var(--ivory);}
+    .hero-frame{position:absolute;inset:28px;border:1px solid var(--rose-light);pointer-events:none;}
+    .petal-container{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+    .petal{position:absolute;width:12px;height:12px;background:var(--rose-light);border-radius:0 100% 0 100%;opacity:0;animation:floatDown 12s infinite ease-in-out;}
+    .petal:nth-child(1){left:10%;animation-delay:0s;animation-duration:10s;}
+    .petal:nth-child(2){left:30%;animation-delay:2s;animation-duration:14s;}
+    .petal:nth-child(3){left:55%;animation-delay:4s;animation-duration:11s;}
+    .petal:nth-child(4){left:75%;animation-delay:6s;animation-duration:13s;}
+    .petal:nth-child(5){left:90%;animation-delay:8s;animation-duration:12s;}
+    @keyframes floatDown{0%{opacity:0;top:-5%;transform:rotate(0deg) translateX(0);}10%{opacity:0.6;}90%{opacity:0.4;}100%{opacity:0;top:105%;transform:rotate(360deg) translateX(40px);}}
+    .hero-content{text-align:center;position:relative;z-index:2;animation:heroReveal 1.2s var(--ease) both;}
+    @keyframes heroReveal{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+    .hero-eyebrow{font-family:var(--font-ui);font-size:0.72rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--rose);margin-bottom:20px;}
+    .hero-title{font-family:var(--font-display);font-size:clamp(3.5rem,9vw,7rem);color:var(--sepia);line-height:1;margin-bottom:24px;}
+    .hero-divider{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:20px;}
+    .divider-line{width:80px;height:1px;background:linear-gradient(to right,transparent,var(--rose));}
+    .hero-divider .divider-line:last-child{background:linear-gradient(to left,transparent,var(--rose));}
+    .divider-icon{color:var(--gold);font-size:1.1rem;}
+    .hero-subtitle{font-family:var(--font-serif);font-size:clamp(1rem,2vw,1.3rem);font-style:italic;color:var(--sepia-mid);margin-bottom:10px;font-weight:300;}
+    .hero-date{font-family:var(--font-ui);font-size:0.78rem;letter-spacing:0.15em;color:var(--sepia-light);margin-bottom:40px;}
+    .hero-cta{display:inline-block;font-family:var(--font-ui);font-size:0.78rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--white);background:var(--rose);padding:14px 36px;border-radius:2px;transition:background var(--duration),transform var(--duration);}
+    .hero-cta:hover{background:var(--rose-dark);transform:translateY(-2px);}
+
+    /* STORY */
+    .story{padding:var(--section-gap) 48px;background:var(--ivory-deep);position:relative;overflow:hidden;}
+    .story-quote-mark{position:absolute;top:-40px;left:32px;font-family:var(--font-display);font-size:22rem;color:var(--rose-light);opacity:0.4;line-height:1;pointer-events:none;user-select:none;}
+    .story-inner{max-width:700px;margin:0 auto;text-align:center;position:relative;z-index:2;}
+    .story-title{font-family:var(--font-serif);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:300;font-style:italic;margin-bottom:36px;color:var(--sepia);}
+    .story-text p{font-size:1.05rem;color:var(--sepia-mid);margin-bottom:20px;line-height:1.9;font-weight:300;}
+    .story-stats{display:flex;justify-content:center;gap:48px;margin-top:56px;padding-top:40px;border-top:1px solid var(--rose-light);}
+    .stat{display:flex;flex-direction:column;align-items:center;}
+    .stat-number{font-family:var(--font-display);font-size:3rem;color:var(--rose);line-height:1;margin-bottom:6px;}
+    .stat-label{font-family:var(--font-ui);font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--sepia-light);}
+
+    /* GALLERY */
+    .gallery-section{padding:var(--section-gap) 48px;max-width:var(--max-width);margin:0 auto;}
+    .gallery-filters{display:flex;justify-content:center;gap:12px;margin-bottom:48px;flex-wrap:wrap;}
+    .filter-btn{font-family:var(--font-ui);font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--sepia-light);padding:9px 24px;border:1px solid var(--rose-light);border-radius:2px;transition:all var(--duration) var(--ease);}
+    .filter-btn:hover,.filter-btn.active{background:var(--rose);color:var(--white);border-color:var(--rose);}
+    .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));grid-auto-rows:260px;gap:16px;}
+    .gallery-item{position:relative;overflow:hidden;cursor:pointer;border-radius:3px;animation:fadeIn 0.5s var(--ease) both;}
+    .gallery-item--tall{grid-row:span 2;}.gallery-item--wide{grid-column:span 2;}
+    @keyframes fadeIn{from{opacity:0;transform:scale(0.97);}to{opacity:1;transform:scale(1);}}
+    .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s var(--ease);}
+    .gallery-item:hover img{transform:scale(1.06);}
+    .item-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(61,44,36,0.7) 0%,rgba(61,44,36,0.1) 60%,transparent 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;opacity:0;transition:opacity var(--duration) var(--ease);}
+    .gallery-item:hover .item-overlay{opacity:1;}
+    .overlay-icon{font-size:2rem;color:var(--white);transition:transform var(--duration);}
+    .gallery-item:hover .overlay-icon{transform:scale(1.15);}
+    .overlay-caption{font-family:var(--font-ui);font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.9);}
+    .gallery-item.hidden{display:none;}
+
+    /* MODAL */
+    .modal-overlay{position:fixed;inset:0;z-index:2000;background:rgba(24,16,12,0.95);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity 0.35s var(--ease),visibility 0.35s;}
+    .modal-overlay.open{opacity:1;visibility:visible;}
+    .modal-box{position:relative;max-width:900px;width:100%;transform:scale(0.92);transition:transform 0.35s var(--ease);}
+    .modal-overlay.open .modal-box{transform:scale(1);}
+    .modal-img{width:100%;max-height:80vh;object-fit:contain;border-radius:3px;}
+    .modal-caption{text-align:center;font-family:var(--font-serif);font-style:italic;font-size:0.95rem;color:rgba(255,255,255,0.6);margin-top:16px;letter-spacing:0.05em;}
+    .modal-close{position:absolute;top:-48px;right:0;color:rgba(255,255,255,0.6);font-size:1rem;font-family:var(--font-ui);letter-spacing:0.05em;padding:8px;transition:color var(--duration);}
+    .modal-close:hover{color:var(--white);}
+    .modal-arrow{position:absolute;top:50%;transform:translateY(-50%);color:rgba(255,255,255,0.5);font-size:1.6rem;padding:12px 16px;transition:color var(--duration),transform var(--duration);z-index:10;}
+    .modal-prev{left:-60px;}.modal-next{right:-60px;}
+    .modal-arrow:hover{color:var(--white);transform:translateY(-50%) scale(1.1);}
+
+    /* CONTACT */
+    .contact-section{padding:var(--section-gap) 48px;background:var(--ivory-deep);}
+    .contact-form{max-width:640px;margin:0 auto;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;}
+    .form-group{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
+    .form-group label{font-family:var(--font-ui);font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--sepia-light);}
+    .form-group input,.form-group textarea{font-family:var(--font-serif);font-size:1rem;color:var(--sepia);background:var(--white);border:1px solid var(--rose-light);border-radius:2px;padding:14px 18px;outline:none;transition:border-color var(--duration);resize:vertical;}
+    .form-group input:focus,.form-group textarea:focus{border-color:var(--rose);}
+    .submit-btn{width:100%;padding:16px;background:var(--sepia);color:var(--ivory);font-family:var(--font-ui);font-size:0.8rem;letter-spacing:0.2em;text-transform:uppercase;border-radius:2px;transition:background var(--duration),transform var(--duration);}
+    .submit-btn:hover{background:var(--rose-dark);transform:translateY(-1px);}
+    .form-success{text-align:center;margin-top:24px;font-family:var(--font-serif);font-style:italic;color:var(--rose-dark);font-size:1.05rem;display:none;}
+
+    /* FOOTER */
+    .footer{background:var(--sepia);color:var(--rose-light);text-align:center;padding:48px 24px;}
+    .footer-names{font-family:var(--font-display);font-size:2.8rem;color:var(--ivory);margin-bottom:8px;}
+    .footer-date{font-family:var(--font-ui);font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:20px;}
+    .footer-copy{font-family:var(--font-ui);font-size:0.72rem;color:var(--sepia-light);}
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+      .nav-links{position:fixed;top:0;right:-100%;height:100vh;width:240px;background:var(--ivory);flex-direction:column;align-items:center;justify-content:center;gap:32px;transition:right var(--duration) var(--ease);box-shadow:-4px 0 20px rgba(0,0,0,0.08);}
+      .nav-links.open{right:0;}.nav-toggle{display:flex;}
+      .navbar,.navbar.scrolled{padding:16px 24px;}
+      .gallery-grid{grid-template-columns:1fr;grid-auto-rows:220px;}
+      .gallery-item--wide,.gallery-item--tall{grid-column:span 1;grid-row:span 1;}
+      .story-stats{flex-direction:column;gap:28px;}
+      .form-row{grid-template-columns:1fr;}
+      .gallery-section,.story,.contact-section{padding:60px 24px;}
+      .modal-prev,.modal-next{display:none;}
+      .hero-frame{inset:12px;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">S & A</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="petal-container">
+      <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+      <div class="petal"></div><div class="petal"></div>
+    </div>
+    <div class="hero-frame"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">est. 2024</p>
+      <h1 class="hero-title">Sofia & Aryan</h1>
+      <div class="hero-divider">
+        <span class="divider-line"></span>
+        <span class="divider-icon">❧</span>
+        <span class="divider-line"></span>
+      </div>
+      <p class="hero-subtitle">Our Wedding Memories</p>
+      <p class="hero-date">April 12, 2024 · Udaipur, India</p>
+      <a href="#story" class="hero-cta">Explore Our Day ↓</a>
+    </div>
+  </section>
+
+  <!-- OUR STORY -->
+  <section class="story" id="story">
+    <div class="story-quote-mark">"</div>
+    <div class="story-inner reveal">
+      <p class="section-label">Our Story</p>
+      <h2 class="story-title">Where Two Hearts Became One</h2>
+      <div class="story-text">
+        <p>We met on a rainy afternoon in a tiny bookshop in Jaipur — both reaching for the same worn copy of <em>The God of Small Things</em>. We laughed, we argued about who saw it first, and somehow that argument turned into coffee, then dinner, then years of laughter.</p>
+        <p>On this day, surrounded by the people we love most, we said "I do" as the sun dipped below Lake Pichola, painting the sky in every shade of gold.</p>
+      </div>
+      <div class="story-stats">
+        <div class="stat"><span class="stat-number">247</span><span class="stat-label">Guests</span></div>
+        <div class="stat"><span class="stat-number">4</span><span class="stat-label">Days of Celebration</span></div>
+        <div class="stat"><span class="stat-number">∞</span><span class="stat-label">Memories Made</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery-section" id="gallery">
+    <div class="section-header reveal">
+      <p class="section-label">Captured Moments</p>
+      <h2 class="section-title">The Gallery</h2>
+      <p class="section-desc">Every frame holds a feeling. Hover to see more, click to go deeper.</p>
+    </div>
+    <div class="gallery-filters reveal">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="ceremony">Ceremony</button>
+      <button class="filter-btn" data-filter="reception">Reception</button>
+      <button class="filter-btn" data-filter="candid">Candid</button>
+    </div>
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="gallery-item" data-category="ceremony" data-src="https://images.unsplash.com/photo-1519741347686-c1e0aadf4611?w=1200" data-caption="The First Look · Ceremony">
+        <img src="https://images.unsplash.com/photo-1519741347686-c1e0aadf4611?w=600" alt="Wedding ceremony" loading="lazy"/>
+        <div class="item-overlay"><span class="overlay-icon">⊕</span><span class="overlay-caption">The First Look</span></div>
+      </div>
+      <div class="gallery-item gallery-item--tall" data-category="ceremony" data-src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1200" data-caption="The Sacred Vows · Ceremony">
+        <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600" alt="Wedding vows" loading="lazy"/>
+        <div class="item-overlay"><span class="overlay-icon">⊕</span><span class="overlay-caption">Sacred Vows</span></div>
+      </div>
+      <div class="gallery-item" data-category="reception" data-src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1200" data-caption="First Dance · Reception">
+        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600" alt="First dance" loading="lazy"/>
+        <div class="item-overlay"><span class="overlay-icon">⊕</span><span class="overlay-caption">First Dance</span></div>
+      </div>
+      <div class="gallery-item gallery-item--wide" data-category="candid" data-src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=1200" data-caption="Stolen Laughter · Candid">
+        <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=600" alt="Candid moment" loading="lazy"/>
+        <div class="item-overlay"><span class="overlay-icon">⊕</span><span class="overlay-caption">Stolen Laughter</span></div>
+      </div>
+      <div class="gallery-item" data-category="reception" data-src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=1200" data-caption="Toast to Forever · Reception">
+        <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=600" alt="Wedding toast" loading="lazy"/>
+        <div class="item-overlay"><span class="overlay-icon">⊕</span><span class="overlay-caption">Toast to Forever</span></div>
+      </div>
+      <div class="gallery-item" data-category="candid" data-src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=1200" data-caption="Pure Joy · Candid">
+        <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600" alt="Candid joy" loading="lazy"/>
+        <div class="item-overlay"><span class="overlay-icon">⊕</span><span class="overlay-caption">Pure Joy</span></div>
+      </div>
+      <div class="gallery-item gallery-item--tall" data-category="ceremony" data-src="https://images.unsplash.com/photo-1549417229-aa67d3263c09?w=1200" data-caption="Floral Arch · Ceremony">
+        <img src="https://images.unsplash.com/photo-1549417229-aa67d3263c09?w=600" alt="Floral arch" loading="lazy"/>
+        <div class="item-overlay"><span class="overlay-icon">⊕</span><span class="overlay-caption">Floral Arch</span></div>
+      </div>
+      <div class="gallery-item" data-category="reception" data-src="https://images.unsplash.com/photo-1470290378698-263fa7ca60b2?w=1200" data-caption="The Cake · Reception">
+        <img src="https://images.unsplash.com/photo-1470290378698-263fa7ca60b2?w=600" alt="Wedding cake" loading="lazy"/>
+        <div class="item-overlay"><span class="overlay-icon">⊕</span><span class="overlay-caption">The Cake</span></div>
+      </div>
+      <div class="gallery-item gallery-item--wide" data-category="candid" data-src="https://images.unsplash.com/photo-1529636444744-adffc9135a5e?w=1200" data-caption="Golden Hour · Candid">
+        <img src="https://images.unsplash.com/photo-1529636444744-adffc9135a5e?w=600" alt="Golden hour" loading="lazy"/>
+        <div class="item-overlay"><span class="overlay-icon">⊕</span><span class="overlay-caption">Golden Hour</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="section-header reveal">
+      <p class="section-label">Get in Touch</p>
+      <h2 class="section-title">Send Us a Note</h2>
+      <p class="section-desc">We'd love to hear from you — whether it's a memory to share or a photo to request.</p>
+    </div>
+    <form class="contact-form reveal" id="contactForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" placeholder="Priya Kapoor" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="priya@example.com" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="message">Your Message</label>
+        <textarea id="message" rows="5" placeholder="We were so happy to celebrate with you..."></textarea>
+      </div>
+      <button type="submit" class="submit-btn">Send with Love ❤</button>
+    </form>
+    <p class="form-success" id="formSuccess">💌 Your message was sent! Thank you for celebrating with us.</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p class="footer-names">Sofia & Aryan</p>
+    <p class="footer-date">April 12, 2024 · Udaipur, India</p>
+    <p class="footer-copy">Made with ♥ · Photos via Unsplash</p>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose">✕ close</button>
+      <button class="modal-arrow modal-prev" id="modalPrev">&#8592;</button>
+      <button class="modal-arrow modal-next" id="modalNext">&#8594;</button>
+      <img class="modal-img" id="modalImg" src="" alt="Full size photo"/>
+      <p class="modal-caption" id="modalCaption"></p>
+    </div>
+  </div>
+
+  <script>
+    // Grab elements
+    const navbar=document.getElementById('navbar'),navToggle=document.getElementById('navToggle'),navLinks=document.getElementById('navLinks');
+    const galleryGrid=document.getElementById('galleryGrid'),filterBtns=document.querySelectorAll('.filter-btn');
+    const modalOverlay=document.getElementById('modalOverlay'),modalImg=document.getElementById('modalImg'),modalCaption=document.getElementById('modalCaption');
+    const modalClose=document.getElementById('modalClose'),modalPrev=document.getElementById('modalPrev'),modalNext=document.getElementById('modalNext');
+    const contactForm=document.getElementById('contactForm'),formSuccess=document.getElementById('formSuccess');
+
+    // Navbar scroll
+    window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',window.scrollY>50));
+
+    // Mobile nav
+    navToggle.addEventListener('click',()=>{navToggle.classList.toggle('open');navLinks.classList.toggle('open');});
+    navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navToggle.classList.remove('open');navLinks.classList.remove('open');}));
+
+    // Gallery filter
+    filterBtns.forEach(btn=>btn.addEventListener('click',()=>{
+      filterBtns.forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+      const f=btn.dataset.filter;
+      galleryGrid.querySelectorAll('.gallery-item').forEach(item=>item.classList.toggle('hidden',f!=='all'&&item.dataset.category!==f));
+      setTimeout(stagger,10);
+    }));
+
+    function stagger(){galleryGrid.querySelectorAll('.gallery-item:not(.hidden)').forEach((item,i)=>item.style.animationDelay=`${i*0.07}s`);}
+    stagger();
+
+    // Lightbox
+    let idx=0,visible=[];
+    galleryGrid.addEventListener('click',e=>{
+      const item=e.target.closest('.gallery-item');
+      if(!item||item.classList.contains('hidden'))return;
+      visible=[...galleryGrid.querySelectorAll('.gallery-item:not(.hidden)')];
+      idx=visible.indexOf(item);openModal(item);
+    });
+    function openModal(item){modalImg.src=item.dataset.src;modalCaption.textContent=item.dataset.caption;modalOverlay.classList.add('open');document.body.style.overflow='hidden';}
+    function closeModal(){modalOverlay.classList.remove('open');document.body.style.overflow='';setTimeout(()=>modalImg.src='',350);}
+    modalClose.addEventListener('click',closeModal);
+    modalOverlay.addEventListener('click',e=>{if(e.target===modalOverlay)closeModal();});
+    modalPrev.addEventListener('click',()=>{idx=(idx-1+visible.length)%visible.length;openModal(visible[idx]);});
+    modalNext.addEventListener('click',()=>{idx=(idx+1)%visible.length;openModal(visible[idx]);});
+    document.addEventListener('keydown',e=>{
+      if(!modalOverlay.classList.contains('open'))return;
+      if(e.key==='Escape')closeModal();
+      if(e.key==='ArrowLeft')modalPrev.click();
+      if(e.key==='ArrowRight')modalNext.click();
+    });
+    let tx=0;
+    modalOverlay.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+    modalOverlay.addEventListener('touchend',e=>{const d=tx-e.changedTouches[0].clientX;if(Math.abs(d)>50){d>0?modalNext.click():modalPrev.click();}});
+
+    // Scroll reveal
+    const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');obs.unobserve(e.target);}}),{threshold:0.15});
+    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+    // Contact form
+    contactForm.addEventListener('submit',e=>{
+      e.preventDefault();
+      contactForm.style.cssText='opacity:0;transform:translateY(-12px);transition:opacity 0.4s,transform 0.4s;';
+      setTimeout(()=>{contactForm.style.display='none';formSuccess.style.display='block';},400);
+    });
+  </script>
+</body>
+</html>
